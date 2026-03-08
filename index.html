@@ -11,6 +11,7 @@
             --preto: #0b0b0b;
             --branco: #ffffff;
             --cinza-escuro: #1a1a1a;
+            --dourado: #ffd700;
         }
 
         body {
@@ -22,11 +23,14 @@
             overflow-x: hidden;
         }
 
-        /* Cabeçalho e Título Principal */
+        /* Cabeçalho */
         header {
             text-align: center;
             padding: 100px 20px;
             background: linear-gradient(180deg, var(--preto) 0%, #001f3f 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
 
         .titulo-link {
@@ -36,17 +40,13 @@
             text-transform: uppercase;
             color: var(--branco);
             text-shadow: 0 0 10px var(--azul-brilhante), 0 0 20px var(--azul-neon);
-            transition: transform 0.3s ease, text-shadow 0.3s ease;
+            transition: transform 0.3s ease;
             cursor: pointer;
             display: inline-block;
         }
 
-        .titulo-link:hover {
-            transform: scale(1.05);
-            text-shadow: 0 0 20px var(--azul-brilhante), 0 0 40px var(--azul-neon);
-        }
+        .titulo-link:hover { transform: scale(1.05); }
 
-        /* Estilo do novo aviso */
         .aviso-clique {
             color: var(--azul-neon);
             font-size: 0.9rem;
@@ -55,24 +55,65 @@
             text-transform: uppercase;
             letter-spacing: 3px;
             animation: bounce 2s infinite;
-            opacity: 0.8;
         }
 
         @keyframes bounce {
             0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
             40% {transform: translateY(-5px);}
-            60% {transform: translateY(-3px);}
         }
 
         .slogan {
             font-size: 1.5rem;
             margin-top: 20px;
+            margin-bottom: 30px;
             color: var(--azul-neon);
             font-style: italic;
             letter-spacing: 2px;
         }
 
-        /* Seção Sobre o Time */
+        /* Botão de Celebração */
+        .celebration-button {
+            position: relative;
+            width: 220px;
+            height: 60px;
+            background: #222;
+            border: 2px solid var(--dourado);
+            border-radius: 50px;
+            color: var(--dourado);
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: 0.1s;
+            z-index: 10;
+        }
+
+        .celebration-button:active { transform: scale(0.9); }
+
+        .trophy { display: flex; flex-direction: column; align-items: center; }
+        .cup { width: 18px; height: 16px; background: var(--dourado); border-radius: 0 0 10px 10px; }
+        .stem { width: 4px; height: 8px; background: var(--dourado); }
+        .base { width: 14px; height: 4px; background: var(--dourado); border-radius: 2px; }
+
+        /* Animação +3 PTS */
+        .points-animation {
+            position: fixed;
+            color: var(--azul-neon);
+            font-weight: 900;
+            pointer-events: none;
+            z-index: 999;
+            text-shadow: 0 0 8px rgba(0, 212, 255, 0.8);
+            animation: floatUp 1.2s ease-out forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translate(-50%, 0); opacity: 1; }
+            100% { transform: translate(var(--random-x), -180px); opacity: 0; }
+        }
+
+        /* Conteúdo Principal */
         .content-section {
             max-width: 1000px;
             margin: 0 auto;
@@ -95,18 +136,26 @@
             box-shadow: 0 10px 30px rgba(0, 212, 255, 0.1);
         }
 
-        h2 {
-            color: var(--azul-neon);
-            font-size: 2.5rem;
-            margin-bottom: 15px;
+        h2 { color: var(--azul-neon); font-size: 2.5rem; margin-bottom: 15px; }
+        p { line-height: 1.8; font-size: 1.1rem; }
+
+        /* Tabela e Próximo Jogo */
+        .proximo-jogo-banner {
+            background: linear-gradient(90deg, #001f3f, #0b0b0b);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid var(--azul-brilhante);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin-bottom: 30px;
         }
 
-        p {
-            line-height: 1.8;
-            font-size: 1.1rem;
-        }
+        .tabela-jogos { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .tabela-jogos th, .tabela-jogos td { padding: 15px; text-align: center; border-bottom: 1px solid #333; }
+        .tabela-jogos th { color: var(--azul-neon); text-transform: uppercase; font-size: 0.9rem; }
 
-        /* Galeria de Imagens */
+        /* Galeria */
         .galeria {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -122,36 +171,24 @@
             transition: border-color 0.3s;
         }
 
-        .foto-container:hover {
-            border-color: var(--azul-neon);
-        }
+        .foto-container:hover { border-color: var(--azul-neon); }
+        .foto-container img { width: 100%; height: 250px; object-fit: cover; display: block; transition: transform 0.5s ease; }
+        .foto-container:hover img { transform: scale(1.1); }
+        .legenda { background: rgba(0, 0, 0, 0.7); padding: 10px; text-align: center; font-size: 0.9rem; }
 
-        .foto-container img {
-            width: 100%;
-            height: 250px;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.5s ease;
+        /* Redes Sociais */
+        .btn-insta {
+            display: inline-block;
+            padding: 12px 25px;
+            border: 2px solid var(--azul-neon);
+            color: var(--azul-neon);
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: 0.3s;
         }
-
-        .foto-container:hover img {
-            transform: scale(1.1);
-        }
-
-        .legenda {
-            background: rgba(0, 0, 0, 0.7);
-            padding: 10px;
-            text-align: center;
-            font-size: 0.9rem;
-        }
-
-        footer {
-            text-align: center;
-            padding: 40px;
-            font-size: 0.8rem;
-            color: #666;
-            border-top: 1px solid #222;
-        }
+        .btn-insta:hover { background: var(--azul-neon); color: var(--preto); }
+        .social-container { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 20px; }
 
         .btn-top {
             display: inline-block;
@@ -164,129 +201,480 @@
             transition: 0.3s;
         }
 
-        .btn-top:hover {
-            background: var(--azul-neon);
-            color: var(--preto);
-        }
+        footer { text-align: center; padding: 40px; font-size: 0.8rem; color: #666; border-top: 1px solid #222; }
 
         @media (max-width: 768px) {
-            .titulo-link {
-                font-size: 3.5rem;
-                letter-spacing: -1px;
-            }
-            .slogan {
-                font-size: 1.1rem;
-                padding: 0 10px;
-            }
-            .galeria {
-                grid-template-columns: 1fr;
-                gap: 15px;
-            }
+            .titulo-link { font-size: 3.5rem; }
+            .proximo-jogo-banner { flex-direction: column; gap: 10px; }
+        }
+        /* --- SÓCIO TORCEDOR --- */
+        .socio-section {
+            background: linear-gradient(135deg, #001f3f, #0b0b0b);
+            border: 1px solid var(--azul-brilhante);
+            padding: 40px 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 50px;
+            box-shadow: 0 10px 30px rgba(0, 123, 255, 0.2);
         }
 
-        .btn-insta {
-            display: inline-block;
-            padding: 12px 25px;
+        .input-socio {
+            padding: 15px;
+            width: 80%;
+            max-width: 300px;
             border: 2px solid var(--azul-neon);
-            color: var(--azul-neon);
-            text-decoration: none;
-            border-radius: 5px;
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            outline: none;
+            text-transform: uppercase;
+        }
+
+        .input-socio::placeholder { color: #888; }
+
+        .btn-gerar {
+            padding: 15px 30px;
+            background: var(--dourado);
+            color: var(--preto);
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
             font-weight: bold;
+            cursor: pointer;
             transition: 0.3s;
         }
 
-        .btn-insta:hover {
-            background: var(--azul-neon);
-            color: var(--preto);
+        .btn-gerar:hover { background: #fff; box-shadow: 0 0 15px var(--dourado); }
+
+        /* A Carteirinha em si */
+        .carteirinha-container {
+            display: none; /* Escondida até a pessoa gerar */
+            margin-top: 30px;
+            perspective: 1000px;
         }
 
-        .social-container {
+        .carteirinha {
+            width: 100%;
+            max-width: 350px;
+            height: 200px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #111, #222);
+            border-radius: 15px;
+            border: 2px solid var(--dourado);
+            padding: 20px;
+            box-sizing: border-box;
+            position: relative;
+            overflow: hidden;
+            text-align: left;
+            box-shadow: 0 15px 35px rgba(255, 215, 0, 0.2);
+            transform: rotateY(0deg);
+            transition: transform 0.5s ease;
+        }
+
+        .carteirinha:hover {
+            transform: translateY(-5px) scale(1.02);
+        }
+
+        /* Efeito de brilho na carteirinha */
+        .carteirinha::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(0, 212, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            animation: brilho 3s infinite;
+        }
+
+        @keyframes brilho {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .cartao-topo { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #444; padding-bottom: 10px; margin-bottom: 15px; }
+        .cartao-logo { font-size: 1.5rem; font-weight: 900; color: var(--azul-neon); margin: 0; }
+        .cartao-tipo { color: var(--dourado); font-size: 0.8rem; font-weight: bold; letter-spacing: 2px; }
+        
+        .cartao-nome { font-size: 1.4rem; color: white; text-transform: uppercase; font-weight: bold; margin: 0 0 5px 0; }
+        .cartao-numero { font-size: 0.9rem; color: #aaa; font-family: monospace; }
+        .cartao-validade { position: absolute; bottom: 20px; right: 20px; font-size: 0.8rem; color: var(--azul-neon); }
+        /* --- REVOADA DE PÁSSAROS AZUIS --- */
+        .passaro-animado {
+            position: fixed;
+            left: -150px; /* Começam escondidos à esquerda */
+            z-index: 0; 
+            pointer-events: none; 
+            opacity: 0.5; /* Meio transparentes para não atrapalhar a leitura */
+        }
+
+        /* Configurações únicas para cada pássaro (Altura, Tempo de voo e Atraso para sair) */
+        .p1 { top: 10%; animation: voarPassaro 15s linear infinite 0s; }
+        .p2 { top: 25%; animation: voarPassaro 20s linear infinite 4s; opacity: 0.3; }
+        .p3 { top: 5%;  animation: voarPassaro 12s linear infinite 7s; opacity: 0.7; }
+        .p4 { top: 35%; animation: voarPassaro 22s linear infinite 2s; opacity: 0.4; }
+        .p5 { top: 15%; animation: voarPassaro 14s linear infinite 10s; }
+        .p6 { top: 28%; animation: voarPassaro 18s linear infinite 1s; opacity: 0.6; }
+        .p7 { top: 20%; animation: voarPassaro 16s linear infinite 14s; }
+
+        /* A animação base de voo (Usando vw para funcionar no PC e no Celular) */
+        @keyframes voarPassaro {
+            0% { transform: translateX(0) translateY(0); }
+            25% { transform: translateX(30vw) translateY(-20px); }
+            50% { transform: translateX(60vw) translateY(15px); }
+            75% { transform: translateX(90vw) translateY(-10px); }
+            100% { transform: translateX(120vw) translateY(0); }
+        }
+        /* --- CRÉDITOS DO DESENVOLVEDOR --- */
+        .creditos-dev {
+            margin-top: 15px;
             display: flex;
-            justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .creditos-dev span {
+            font-size: 0.8rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-dev {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 20px;
+            background: rgba(0, 212, 255, 0.05);
+            border: 1px solid var(--azul-neon);
+            color: var(--azul-neon);
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.1);
+        }
+
+        .btn-dev:hover {
+            background: var(--azul-neon);
+            color: var(--preto);
+            box-shadow: 0 0 20px var(--azul-neon);
+            transform: translateY(-3px);
+        }
+        /* --- CAMPINHO TÁTICO INTERATIVO --- */
+        .campinho-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
             margin-top: 20px;
         }
+
+        .campinho-container {
+            width: 100%;
+            max-width: 320px;
+            height: 450px;
+            /* Textura de grama/quadra com listras */
+            background: repeating-linear-gradient(0deg, #1b5e20, #1b5e20 10%, #2e7d32 10%, #2e7d32 20%);
+            border: 3px solid rgba(255, 255, 255, 0.8);
+            position: relative;
+            border-radius: 8px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6);
+            overflow: hidden;
+        }
+
+        /* Linhas da quadra */
+        .linha-meio {
+            position: absolute;
+            top: 50%; width: 100%; height: 2px;
+            background: rgba(255, 255, 255, 0.6);
+            transform: translateY(-50%);
+        }
+        .circulo-central {
+            position: absolute;
+            top: 50%; left: 50%; width: 70px; height: 70px;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .area-defesa {
+            position: absolute;
+            bottom: 0; left: 50%; width: 140px; height: 70px;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            border-bottom: none;
+            transform: translateX(-50%);
+        }
+        .area-ataque {
+            position: absolute;
+            top: 0; left: 50%; width: 140px; height: 70px;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            border-top: none;
+            transform: translateX(-50%);
+        }
+
+        /* Botões dos Jogadores */
+        .jogador {
+            position: absolute;
+            width: 35px; height: 35px;
+            background: var(--preto);
+            border: 2px solid var(--azul-neon);
+            color: var(--azul-neon);
+            border-radius: 50%;
+            display: flex;
+            align-items: center; justify-content: center;
+            font-weight: 900; font-size: 0.9rem;
+            cursor: pointer;
+            transform: translate(-50%, -50%);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            z-index: 5;
+        }
+       /* Estilo especial para o Técnico na beira do campo */
+        .jogador.tecnico {
+            background: var(--dourado);
+            color: var(--preto);
+            border: 2px solid var(--branco);
+            border-radius: 5px; /* Fica quadradinho ao invés de redondo */
+            width: 45px;
+        }
+
+        .jogador.tecnico:hover, .jogador.tecnico.ativo {
+            background: var(--branco);
+            color: var(--preto);
+            box-shadow: 0 0 15px var(--dourado);
+        }
+
+        .jogador:hover, .jogador.ativo {
+            background: var(--azul-neon);
+            color: var(--preto);
+            transform: translate(-50%, -50%) scale(1.2);
+            box-shadow: 0 0 15px var(--azul-neon);
+            z-index: 10;
+        }
+
+        /* Painel de Informação abaixo do campo */
+        .info-painel {
+            background: linear-gradient(135deg, #111, #222);
+            border: 1px solid var(--azul-neon);
+            width: 100%; max-width: 320px;
+            padding: 15px; margin-top: 20px;
+            border-radius: 8px; text-align: center;
+            min-height: 50px;
+            box-shadow: 0 5px 15px rgba(0, 212, 255, 0.1);
+        }
+        .info-nome { color: var(--branco); font-size: 1.3rem; font-weight: bold; margin: 0; text-transform: uppercase;}
+        .info-posicao { color: var(--dourado); font-size: 0.9rem; text-transform: uppercase; margin-top: 5px; letter-spacing: 1px;}
     </style>
 </head>
 <body>
+    <div class="passaro-animado p1"><svg viewBox="0 0 24 24" width="45" height="45" stroke="var(--azul-neon)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg></div>
+    <div class="passaro-animado p2"><svg viewBox="0 0 24 24" width="30" height="30" stroke="var(--azul-neon)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg></div>
+    <div class="passaro-animado p3"><svg viewBox="0 0 24 24" width="55" height="55" stroke="var(--azul-neon)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg></div>
+    <div class="passaro-animado p4"><svg viewBox="0 0 24 24" width="35" height="35" stroke="var(--azul-neon)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg></div>
+    <div class="passaro-animado p5"><svg viewBox="0 0 24 24" width="50" height="50" stroke="var(--azul-neon)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg></div>
+    <div class="passaro-animado p6"><svg viewBox="0 0 24 24" width="40" height="40" stroke="var(--azul-neon)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg></div>
+    <div class="passaro-animado p7"><svg viewBox="0 0 24 24" width="45" height="45" stroke="var(--azul-neon)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg></div>
 
     <header>
         <a href="#historia" class="titulo-link" onclick="mostrarConteudo()">Ozascuna</a>
         <p class="aviso-clique">↑clique↑</p>
         <p class="slogan">"Ozascuna: o time que veio da fé e dos grandes"</p>
+        
+        <button class="celebration-button" onclick="celebratePoints(event)">
+            <div class="trophy">
+                <div class="cup"></div>
+                <div class="stem"></div>
+                <div class="base"></div>
+            </div>
+            <span>GANHAR PARTIDA</span>
+        </button>
     </header>
 
     <div id="historia" class="content-section">
+        
+        <div class="info-card">
+            <h2 style="text-align: center;">Escalação Titular</h2>
+            <p style="text-align: center; font-size: 0.9rem; color: #aaa;">Toque nos jogadores para ver as informações</p>
+            
+            <div class="campinho-wrapper">  
+                <div class="campinho-container">
+                    <div class="linha-meio"></div>
+                    <div class="circulo-central"></div>
+                    <div class="area-defesa"></div>
+                    <div class="area-ataque"></div>
+
+                    <div class="jogador" style="top: 90%; left: 50%;" onclick="verJogador(this, 'R. Lopes', 'Goleiro')">12</div>
+                    <div class="jogador" style="top: 70%; left: 50%;" onclick="verJogador(this, 'Gallante e Patti', 'Fixos')">3 e 4</div>
+                    <div class="jogador" style="top: 45%; left: 20%;" onclick="verJogador(this, 'G. Artese', 'Ala Esquerda')">11</div>
+                    <div class="jogador" style="top: 45%; left: 80%;" onclick="verJogador(this, 'N. Guedes', 'Ala Direita')">14</div>
+                    <div class="jogador" style="top: 20%; left: 50%;" onclick="verJogador(this, 'P. Conventi', 'Pivô')">7</div>
+                    <div class="jogador tecnico" style="top: 50%; left: 8%;" onclick="verJogador(this, 'Fernado', 'Técnico')">TÉC</div>
+                </div>
+
+                <div class="info-painel">
+                    <p class="info-nome" id="painel-nome">SELECIONE UM JOGADOR</p>
+                    <p class="info-posicao" id="painel-posicao">---</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <h2>Próximo Confronto</h2>
+            <div class="proximo-jogo-banner">
+                <div style="text-align: center;"><strong style="font-size: 1.4rem;">OZASCUNA FC</strong><br>MAIOR</div>
+                <div style="color: var(--azul-neon); font-weight: bold; font-size: 1.5rem;">VS</div>
+                <div style="text-align: center;"><strong style="font-size: 1.4rem;">pavuna</strong><br>menor</div>
+            </div>
+            <p style="text-align: center; color: var(--azul-neon);">📅 ??/??  | 🕒 ??:??  | 📍 ???</p>
+        </div>
+
         <div class="info-card">
             <h2>Nossa História</h2>
             <p>Criado em <strong>15/02/2025</strong>, o <strong>Ozascuna Futebol Clube</strong> nasceu com um propósito claro: honrar o nome da cidade de <strong>Osasco</strong>. Carregamos no peito o legado de ser o maior time desta cidade, unindo talento, disciplina e a força de uma comunidade apaixonada.</p>
         </div>
 
+        <div class="info-card">
+            <h2>Classificação</h2>
+            <table class="tabela-jogos">
+                <thead>
+                    <tr><th>Posição</th><th>Time</th><th>Pts</th><th>JG</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td style="color: var(--azul-neon); font-weight: bold;">1º</td><td>Ozascuna FC</td><td id="pontos-tabela">3</td><td>1</td></tr>
+                    <tr><td>2º</td><td>pavuna</td><td>-3</td><td>1</td></tr>
+                </tbody>
+            </table>
+        </div>
+
         <h2>Galeria do Elenco</h2>
         <div class="galeria">
             <div class="foto-container">
-                <img src="https://i.ibb.co/HT3520nM/Whats-App-Image-2026-03-05-at-16-56-01.jpg" alt="Equipe Ozascuna">
+                <img src="https://i.ibb.co/HT3520nM/Whats-App-Image-2026-03-05-at-16-56-01.jpg">
                 <div class="legenda">O Gigante de Osasco</div>
             </div>
-
             <div class="foto-container">
-                <img src="https://i.ibb.co/nNvYNhwj/Whats-App-Image-2026-03-05-at-16-56-02.jpg" alt="Ação em campo">
+                <img src="https://i.ibb.co/nNvYNhwj/Whats-App-Image-2026-03-05-at-16-56-02.jpg">
                 <div class="legenda">Habilidade e Raça</div>
             </div>
-
             <div class="foto-container">
-                <img src="https://i.ibb.co/v48wCMFp/Whats-App-Image-2026-03-05-at-16-56-01-2.jpg" alt="Camisa Ozascuna">
+                <img src="https://i.ibb.co/v48wCMFp/Whats-App-Image-2026-03-05-at-16-56-01-2.jpg">
                 <div class="legenda">O Manto Sagrado</div>
             </div>
-
             <div class="foto-container">
-                <img src="https://i.ibb.co/5xR6DG78/Whats-App-Image-2026-03-05-at-16-56-02-1.jpg" alt="Jogadores">
+                <img src="https://i.ibb.co/5xR6DG78/Whats-App-Image-2026-03-05-at-16-56-02-1.jpg">
                 <div class="legenda">Foco total no objetivo</div>
             </div>
-
             <div class="foto-container">
-                <img src="https://i.ibb.co/Xrs7nb0d/Whats-App-Image-2026-03-05-at-16-56-01-1.jpg" alt="Comemoração">
+                <img src="https://i.ibb.co/Xrs7nb0d/Whats-App-Image-2026-03-05-at-16-56-01-1.jpg">
                 <div class="legenda">União do grupo</div>
             </div>
-
             <div class="foto-container">
-                <img src="https://i.ibb.co/mVp3d2cY/Whats-App-Image-2026-03-05-at-16-56-03.jpg" alt="Dono">
+                <img src="https://i.ibb.co/mVp3d2cY/Whats-App-Image-2026-03-05-at-16-56-03.jpg">
                 <div class="legenda">Pietro Conventi CEO</div>
             </div>
         </div>
 
-        <div class="info-card" style="text-align: center; margin-top: 50px; border-left: none; border-bottom: 5px solid var(--azul-brilhante);">
+        <div class="info-card" style="text-align: center; margin-top: 50px;">
             <h2>Siga o Ozascuna</h2>
-            <p>Acompanhe os bastidores, treinos e jogos oficiais.</p>
-            
             <div class="social-container">
-                <a href="https://www.instagram.com/ozascuna_fc" target="_blank" class="btn-insta">
-                    Instagram Oficial
-                </a>
-
-                <a href="https://www.instagram.com/mafia.tricolor.ozascuna" target="_blank" class="btn-insta" style="border-color: var(--branco); color: var(--branco);">
-                    Instagram da Torcida
-                </a>
+                <a href="https://www.instagram.com/ozascuna_fc" target="_blank" class="btn-insta">Instagram Oficial</a>
+                <a href="https://www.instagram.com/mafia.tricolor.ozascuna" target="_blank" class="btn-insta" style="border-color: #fff; color: #fff;">Instagram da Torcida</a>
             </div>
         </div>
 
         <center>
             <a href="#" class="btn-top" onclick="window.scrollTo(0,0); return false;">Voltar ao Topo</a>
         </center>
+        <div class="socio-section">
+            <h2 style="color: var(--dourado); text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);">Seja Sócio Torcedor</h2>
+            <p>Gere sua carteirinha digital exclusiva, tire um print e poste no Instagram para apoiar o Maior de Osasco!</p>
+            
+            <input type="text" id="nome-torcedor" class="input-socio" placeholder="Digite seu nome completo">
+            <br>
+            <button class="btn-gerar" onclick="gerarCarteirinha()">GERAR CARTEIRINHA VIP</button>
+
+            <div class="carteirinha-container" id="area-carteirinha">
+                <div class="carteirinha">
+                    <div class="cartao-topo">
+                        <h3 class="cartao-logo">OZASCUNA FC</h3>
+                        <span class="cartao-tipo">SÓCIO OURO</span>
+                    </div>
+                    <p class="cartao-nome" id="nome-no-cartao">Nome do Torcedor</p>
+                    <p class="cartao-numero" id="numero-socio">SÓCIO Nº 000000</p>
+                    <div class="cartao-validade">VAL: 12/2026</div>
+                </div>
+            </div>
+        </div>
     </div>
 
     <footer>
         <p>&copy; 2026 Ozascuna FC - O Maior de Osasco. Todos os direitos reservados.</p>
+        
+        <div class="creditos-dev">
+            <span>Site desenvolvido por</span>
+            <a href="https://www.instagram.com/baronix.zo" target="_blank" class="btn-dev">
+                💻 @baronix.zo
+            </a>
+        </div>
     </footer>
 
     <script>
         function mostrarConteudo() {
             document.getElementById('historia').style.display = 'block';
-            window.scrollTo({
-                top: document.getElementById('historia').offsetTop,
-                behavior: 'smooth'
-            });
+            window.scrollTo({ top: document.getElementById('historia').offsetTop, behavior: 'smooth' });
+        }
+
+        let totalPts = 3;
+        function celebratePoints(event) {
+            totalPts += 3;
+            document.getElementById('pontos-tabela').innerText = totalPts;
+
+            for (let i = 0; i < 6; i++) {
+                const p = document.createElement('div');
+                p.className = 'points-animation';
+                p.innerText = '+3 PTS';
+                p.style.left = event.clientX + 'px';
+                p.style.top = event.clientY + 'px';
+                const rx = (Math.random() - 0.5) * 200 + 'px';
+                p.style.setProperty('--random-x', rx);
+                document.body.appendChild(p);
+                setTimeout(() => p.remove(), 1200);
+            }
+        }
+        function gerarCarteirinha() {
+            const inputNome = document.getElementById('nome-torcedor').value;
+            
+            if (inputNome.trim() === '') {
+                alert("Por favor, digite seu nome para gerar a carteirinha da Máfia Tricolor!");
+                return;
+            }
+
+            // Coloca o nome digitado na carteirinha
+            document.getElementById('nome-no-cartao').innerText = inputNome;
+
+            // Gera um número de sócio aleatório (ex: 849201)
+            const numeroAleatorio = Math.floor(100000 + Math.random() * 900000);
+            document.getElementById('numero-socio').innerText = "SÓCIO Nº " + numeroAleatorio;
+
+            // Mostra a carteirinha com uma animação de fade
+            const container = document.getElementById('area-carteirinha');
+            container.style.display = 'block';
+            
+            // Rola a tela levemente para focar na carteirinha
+            container.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        // Função do Campinho Tático
+        function verJogador(elemento, nome, posicao) {
+            // Tira o brilho de todos os jogadores
+            document.querySelectorAll('.jogador').forEach(j => j.classList.remove('ativo'));
+            
+            // Coloca o brilho só no jogador que foi clicado
+            elemento.classList.add('ativo');
+            
+            // Muda o texto do painel
+            document.getElementById('painel-nome').innerText = nome;
+            document.getElementById('painel-posicao').innerText = posicao;
         }
     </script>
 </body>
